@@ -1,0 +1,44 @@
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+class Solution:
+    def rightSideView(self, root: TreeNode | None) -> list[int]:
+        d={}
+        if root is None:
+            return []
+        def makelist(r):
+            if r is None:
+                return []
+            else:
+                d[r.val]=[]
+                makelist(r.left)
+                if r.left:
+                    d[r.val].append(r.left.val)
+                if r.right:
+                    d[r.val].append(r.right.val)
+                makelist(r.right)
+                return d
+        makelist(root)
+        queue=collections.deque([root])
+        visited=[]
+        while queue:
+            level=[]
+            for _  in range(len(queue)):
+                node=queue.popleft()
+                level.append(node.val)
+                if node.left:
+                    queue.append(node.left)
+                if node.right:
+                    queue.append(node.right)
+            visited.append(level)
+        list2=[]
+        for i in visited:
+            list2.append(i[-1])
+        return list2
+
+# Synced seamlessly with LeetHub Pro
+# Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
+# Get it here: https://chromewebstore.google.com/detail/bcilpkkbokcopmabingnndookdogmbna
