@@ -1,17 +1,15 @@
 class Solution:
     def containsDuplicate(self, nums: list[int]) -> bool:
-        count={}
+        d={}
         for i in nums:
-            if i in count:
-                count[i]=count[i]+1
+            if i in d:
+                d[i]=d[i]+1
             else:
-                count[i]=1
-        for i in count:
-            if count[i]==1:
-                continue
-            else:
+                d[i]=1
+        for i in d:
+            if d[i]>=2:
                 return True
-        return False        
+        return False
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
